@@ -28,7 +28,7 @@ A Flutter to-do app that keeps tasks on a monthly calendar, with the university 
   | `webview_flutter` | ^3.0.0 | 학사일정 페이지를 앱 내부 웹뷰로 표시 |
   | `intl` | ^0.18.1 | `yyyy년 M월`, `yyyy년 M월 d일` 날짜 포맷 |
   | `flutter_localizations` | SDK | `ko_KR` 한국어 로컬라이제이션 |
-  | `url_launcher` | ^6.2.6 | 선언된 의존성 (현재 코드에서 사용되지 않음) |
+  | `url_launcher` | ^6.2.6 | 선언된 의존성. `hoseo.dart`에서 `Link`를 import만 하고 실제 호출은 없음 |
   | `timezone` | ^0.8.0 | 선언된 의존성 (현재 코드에서 사용되지 않음) |
   | `cupertino_icons` | ^1.0.6 | iOS 스타일 아이콘 |
 
