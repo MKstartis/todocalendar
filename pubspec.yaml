@@ -1,5 +1,5 @@
 name: calendar
-description: "A new Flutter project."
+description: "달력 기반 투두리스트 Flutter 앱"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -34,12 +34,10 @@ dependencies:
 
   webview_flutter: ^3.0.0
   intl: ^0.18.1
-  url_launcher: ^6.2.6
 
   # Add the flutter_localizations package
   flutter_localizations:
     sdk: flutter
-  timezone: ^0.8.0
 
 
 

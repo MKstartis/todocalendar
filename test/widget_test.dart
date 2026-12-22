@@ -1,30 +1,42 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:calendar/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('앱 첫 화면에 제목과 달성률이 보인다', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('투두리스트'), findsOneWidget);
+    expect(find.text('달성률: 0.0%'), findsOneWidget);
+    expect(find.text('날짜를 선택하세요'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
+  testWidgets('날짜를 고르고 할 일을 추가하면 목록과 달성률이 바뀐다', (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('15'));
+    await tester.pumpAndSettle();
+    expect(find.text('날짜를 선택하세요'), findsNothing);
+
+    await tester.tap(find.widgetWithText(TextButton, '과제'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('과제 -'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), '운영체제 과제');
     await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.pumpAndSettle();
+    expect(find.text('운영체제 과제'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.byType(Checkbox));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, isTrue);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('운영체제 과제'), findsOneWidget);
+    expect(find.text('달성률: 100.0%'), findsOneWidget);
   });
 }
